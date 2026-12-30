@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>異常觀察・十六樓 | Anomaly Observation</title><link rel="stylesheet" href="style.css"></head>
+<body><canvas id="world"></canvas><div id="shade"></div><div id="closed"></div>
+<div id="hud" hidden><div id="level"></div><div id="meter"><div id="fill"></div></div><div id="dot" hidden>·</div></div>
+<button id="pause" hidden>Ⅱ</button><button id="skip" hidden></button>
+<div id="hint"></div><div id="caption"></div><div id="reaction" hidden></div><div id="toast"></div>
+<section id="menu"><article id="page"><small>ANOMALY OBSERVATION</small><h1>▲ <span id="load">01</span></h1><progress id="progress" value="0" max="8"></progress></article></section>
+<aside id="debug" hidden></aside><input hidden id="import" type="file" accept=".json">
+<script>
+function fatal(msg){document.getElementById('page').textContent=msg+' ';let b=document.createElement('button');b.textContent='重新載入 / Reload';b.onclick=()=>location.reload();document.getElementById('page').append(b);document.getElementById('menu').hidden=false}
+window.progress=()=>{let el=document.getElementById('progress');if(el){el.value++;document.getElementById('load').textContent=String(1+Math.floor(15*el.value/el.max)).padStart(2,'0')}}
+window.addEventListener('error',e=>{if(!window.booted&&!e.target?.src?.endsWith('voice.js'))fatal('無法載入場景，請檢查檔案及 WebGL 2。 / Check game files and WebGL 2.')})
+</script>
+<script src="three.min.js"></script>
+<script src="art.js"></script>
+<script src="night.js"></script><script src="after.js"></script><script src="scene.js"></script>
+<script src="config.js"></script>
+<script src="commuter.js"></script><script src="person.js"></script>
+<script src="core.js"></script>
+<script src="visual.js"></script>
+<script src="events.js"></script>
+<script src="story.js"></script>
+<script src="lang.js"></script>
+<script src="voice.js"></script>
+<script src="audio.js"></script>
+<script src="records.js"></script>
+<script src="library.js"></script>
+<script src="debug.js"></script>
+<script src="game.js"></script>
+</body></html>
+

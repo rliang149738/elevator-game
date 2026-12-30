@@ -1,0 +1,1 @@
+const artData={"notice":"art-0.png","feet":"art-1.png","ads":"art-2.png","surfaces":"art-3.png","actor":"art-4.png"};artData.extra='art-5.png';artData.cast='art-6.png';artData.rooms='art-7.png'
