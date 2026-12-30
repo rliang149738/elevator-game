@@ -164,11 +164,11 @@ function movie(no,t,short=false){
  cam.position.set(0,.36-1.36*k,-.93*k);cam.rotation.set(-1.23*k,0,0,'YXZ')
  blackout=ease(t/2)
  if(no===3){
- key=t<2?'':t<5?'sir':t<10?'help':''
+ key=t<1.6?'':t<6?'sir':t<10?'help':''
  if(t>=10){blackout=1-ease(t-10);animatePerson(patient,t,{third:true,fainted:true},false);patient.root.rotation.y=pi;patient.head.rotation.set(0,0,0);patient.chest.rotation.x=0;world=room(2,1.21,.453,.067,0,-.2,-.67)}
- }else if(t>=4){blackout=1-ease((t-4)/2);key=t<11?'nurse':'rest';world=room(2,0,-.05,-.68,1.04,.783,-.40);patient.root.visible=false}
+ }else if(t>=4){blackout=1-ease((t-4)/2);key=t<10.2?'nurse':'rest';world=room(2,0,-.05,-.68,1.04,.783,-.40);patient.root.visible=false}
  }
- if(no&&no>0&&t>cfg.exit[no-1]-3)key='fin'+no
+ if(no>0&&t>=cfg.exit[no-1]-[4.2,3.9,4.1,4.2][no-1])key='fin'+no
   const oldFov=cam.fov,oldTone=renderer.toneMapping,oldExposure=renderer.toneMappingExposure
  if(no>0 && (world===setScene || passage.visible)){
   cam.fov=(cam.aspect<1?77:no===4?61:world===setScene?56:65)

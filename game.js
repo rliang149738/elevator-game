@@ -1,4 +1,4 @@
-﻿'use strict'
+'use strict'
 const world=$('world'),page=$('page'),menu=$('menu')
 let r=null,state='loading',paused=false,clock=0,age=0,prev=0,acc=0,shortIntro=false,replaying=false,skippable=false,unlocking=false,locked=false,frameRate=60,lastDraw=0,toastQueue=[],toastLeft=0,storyKey='',fastLook=0,viewBook=null
 let buttonsUI=[]
@@ -121,7 +121,7 @@ function complete(){
 $('skip').onclick=()=>{if(!paused&&skippable&&age>=0){if(state==='intro')depart();else if(state==='end')complete()}}
 function effect(k,v){
  if(k==='floor'){sound(623,.78,.1)}
- if(k==='event'){if(v===4)sound(623,.78,.1);stopHints();if(v>=3||r.preparing)unlock();if(!r.lesson&&v===4)data.lastFake=true;r.panelShown=false;stepSound=0}
+ if(k==='event'){stopHints();if(v>=3||r.preparing)unlock();if(!r.lesson&&v===4)data.lastFake=true;r.panelShown=false;stepSound=0}
  if(k==='door')sound(625,1,.089,150,'effect',null,true)
  if(k==='ready'&&r.e>=3)unlock()
  if(k==='end'&&v===3)sound(96,1.6,.14,30)
@@ -138,13 +138,13 @@ function effect(k,v){
 }
 function input(){
  if(paused||state!=='play')return
- if(r.preparing){readyForDoor();return}
+ if(r.preparing)return
  if(r.phase==='event')r.hit();else r.rub(zone())
 }
 onkeydown=e=>{if(e.repeat&&e.code==='Space'){e.preventDefault();return}
  if(e.repeat||['INPUT','SELECT'].includes(e.target.tagName))return
  if(e.key==='Escape'){pause();return}
- if(e.code==='Space'&&!paused&&state==='play'&&e.target.tagName!=='INPUT'){e.preventDefault();input()}
+ if(e.code==='Space'&&!paused&&state==='play'){e.preventDefault();if(r.preparing)readyForDoor();else input()}
 }
 let pointer=null,contacts=new Set()
 world.onpointerdown=e=>{
@@ -191,7 +191,11 @@ function eventHUD(){
  if(!r.panelShown){r.panelShown=true;ui.innerHTML='<strong></strong><progress></progress>'
  if(r.e>=3)for(let yes of [true,false]){
  let b=document.createElement('button');b.textContent=tr(yes?r.e===3?'guard':'walk':'close')
- b.onclick=()=>{if(r.getReady()){r.choose(yes);lock()}};ui.append(b)}
+ b.onclick=()=>{if(!paused&&r.getReady()){r.choose(yes);lock()}};ui.append(b)}
+ }
+ if(r.e>=3){
+  ui.children[2].textContent=tr(r.e===3?'guard':'walk')
+  ui.children[3].textContent=tr('close')
  }
  let sec=lead+cfg.response-r.clock
  ui.children[0].textContent=(r.e<3?tr(mobile?'tap':'door')+'　'+r.hits+'/'+cfg.hits:'')+'　'+sec.toFixed(1)+'s'
@@ -203,7 +207,7 @@ function eventHUD(){
  if(r.e===2||r.e===3)sound(125,.22,.1,68)
  if(r.e===0)sound(36,.75,.085)
  }
- caption(r.e===3&&r.clock>=cfg.turn?(r.decision?'escort':'guard'):r.e===2&&r.decision===false?'ask':r.e===4&&r.decision&&r.clock-r.chosen>2?'fake':'')
+ caption(r.e===3&&r.clock>=cfg.turn?(r.decision?'escort':'guard'):r.e===2&&r.decision===false?'ask':r.e===4&&r.decision&&r.clock-r.chosen>dialogueTiming.fakeStart?'fake':'')
 }
 
 function step(dt){

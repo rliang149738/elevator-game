@@ -1,5 +1,7 @@
-﻿'use strict'
+'use strict'
 const lead=cfg.turn+cfg.door+cfg.appear
+// Allow the recorded Mandarin lines to finish before switching scenes.
+const dialogueTiming={guard:4.6,escort:3.4,fakeStart:2.15,fake:4.15}
 Object.assign(Ride.prototype,{
  depart(previous){
  if(this.lesson)return false
@@ -31,8 +33,8 @@ Object.assign(Ride.prototype,{
  if(this.phase!=='event'||this.decision!==null||this.paused)return
  this.decision=yes;this.chosen=this.clock;this.span=yes||this.e>=3?1.3:[2.4,3,7][this.e]
  if(this.lesson&&this.e===0)this.span=1.3
- if(this.lesson&&this.e===3)this.span=3.4
- if(this.e===4&&yes)this.span=4.5
+ if(this.lesson&&this.e===3)this.span=dialogueTiming.escort
+ if(this.e===4&&yes)this.span=dialogueTiming.fakeStart+dialogueTiming.fake
  if(this.e>=3&&!yes){this.lastHit=this.clock;this.emit('hit')}
  this.emit('decision',yes)
  },
@@ -42,7 +44,7 @@ Object.assign(Ride.prototype,{
  let old=this.clock;this.clock+=dt
  if(old<cfg.turn&&this.clock>=cfg.turn)this.emit('door')
  if(old<lead&&this.clock>=lead)this.emit('ready')
- if(this.lesson&&this.e===3&&this.clock>=lead+1.35&&this.decision===null)this.choose(true)
+ if(this.lesson&&this.e===3&&this.clock>=cfg.turn+dialogueTiming.guard&&this.decision===null)this.choose(true)
  if(this.clock>=lead+cfg.response-1e-7&&this.decision===null)this.choose(false)
  if(this.decision===null||this.clock-this.chosen+1e-7<this.span)return
  let e=this.e,yes=this.decision
@@ -93,9 +95,9 @@ function showEvent(r,t,dt){
  neighbor.head.rotation.x=.04*Math.cos(t*17)
  }
  if(e===3)companionAt(ended&&r.decision?.52*ease(delta):0,-1.89+(r.decision?1.35*ease(delta):0),t,r.decision&&delta<1?1:0)
- if(e===4&&r.decision){cam.position.z-=ease(delta/2)*1.48;if(delta>2.15){player.root.visible=false;entrance(t)}}
+ if(e===4&&r.decision){cam.position.z-=ease(delta/2)*1.48;if(delta>dialogueTiming.fakeStart){player.root.visible=false;entrance(t)}}
  if(loss&&e===0)light.intensity*=1-ease(delta)
- return loss&&e===0?ease(delta*1.4):loss&&e===2?ease(delta-4.9):e===4&&r.decision?1-ease(Math.abs(delta-2.15)*2):0
+ return loss&&e===0?ease(delta*1.4):loss&&e===2?ease(delta-4.9):e===4&&r.decision?1-ease(Math.abs(delta-dialogueTiming.fakeStart)*2):0
 }
 const lines={
  office:'辦公室只剩我了。|Last one in the office.|もう誰もいない。|사무실에 나만 남았다.',
