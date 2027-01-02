@@ -1,5 +1,7 @@
 ﻿'use strict'
-const cfg={floor:[25,20,15],start:[20,40,60],safe:[15,12,10],delay:[[8,12],[6,10],[4,8]],fakeRange:[2,13],initial:[1,3],observe:.5,weights:[[60,30,10],[30,40,30],[10,30,60]],events:[.1,.15,.3],fake:[.01,.02,.03],limit:3,penalty:10,threat:20,rub:1.15,shut:.25,open:.85,cool:1,turn:.5,door:.8,appear:1.1,response:5,hits:11,escort:3,lesson:5.5,last:16,step:1/60,cut:5,exit:[18,19,18,16],toast:3}
+const cfg={floor:[25,20,15],start:[20,40,60],safe:[15,12,10],delay:[[8,12],[6,10],[4,8]],fakeRange:[2,13],initial:[1,3],weights:[[60,30,10],[30,40,30],[10,30,60]],events:[.1,.15,.3],fake:[.01,.02,.03],limit:3,penalty:10,threat:20,rub:1.5,shut:.35,open:1.05,cool:1,turn:.65,door:1,appear:0,response:5,hits:11,qte:Array(4).fill({gain:1,seconds:5}),goal:11,escort:3,lesson:5.5,last:16,step:1/60,cut:5,exit:[18,19,18,9.55],toast:3}
+const rubPresets={slow:[1.5,.35,1.05],classic:[1.15,.25,.85]}
+function rubTiming(preset){[cfg.rub,cfg.shut,cfg.open]=rubPresets[preset]}
 const catalog=[["F01",0,1,"樓層數字或方向異常",1],
 ["F02",0,2,"出現不存在的地下樓層",1],
 ["F03",0,3,"按鈕數量或內容異常",0],

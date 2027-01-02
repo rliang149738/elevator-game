@@ -60,18 +60,15 @@ function speak(k){
  if(ac&&typeof spoken!=='undefined'&&spoken[k]){
  decodeVoice(k).then(buf=>{
  if(said!==k)return
- talking=ac.createBufferSource();talking.buffer=buf;let amp=ac.createGain();amp.gain.value=opt.voice/100;talking.connect(amp).connect(mix);talking.start()
+ talking=ac.createBufferSource();talking.buffer=buf;talking.playbackRate.value=({nurse:1.11,help:1.19,wait1:1.08,wait2:1.1})[k]||1;let amp=ac.createGain();amp.gain.value=opt.voice/100;talking.connect(amp).connect(mix);talking.start()
  }).catch(()=>fallback(k))
  }else fallback(k)
 }
 function fallback(k){
- if(!window.speechSynthesis||said!==k)return
- speechSynthesis.cancel()
- if(k&&opt.voice&&opt.volume){
- let u=new SpeechSynthesisUtterance(lines[k].split('|')[0]);u.lang='zh-TW';u.volume=opt.voice*opt.volume/10000
- let voice=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-')==='zh-TW')
- if(voice)u.voice=voice
+ if(!window.speechSynthesis||said!==k||!lines[k])return
+ const v=speechSynthesis.getVoices().find(v=>/Zhiwei/i.test(v.name))
+ if(!v)return
+ const u=new SpeechSynthesisUtterance(lines[k].split('|')[0])
+ u.voice=v;u.lang='zh-TW';u.volume=opt.voice*opt.volume/10000
  speechSynthesis.speak(u)
- }
 }
-

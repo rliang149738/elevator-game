@@ -6,7 +6,7 @@ function compatible(a,b){
 }
 class Ride{
  constructor(d=1,lesson=false,emit=()=>{}){
- Object.assign(this,{d,lesson,emit,phase:'ride',elapsed:0,floor:1,fatigue:lesson?0:cfg.start[d],peak:lesson?0:cfg.start[d],age:0,seen:new Set(),looking:-1,dwell:0,practice:0,task:lesson?"look":null,initialPending:!lesson,fakeFloor:null,active:[],queue:[],errors:Array(7).fill(0),won:new Set,success:0,failed:0,cleared:0,rubbing:0,cool:0,escort:false,log:[],serial:0,paused:false,freeze:false,history:[],spent:0})
+ Object.assign(this,{d,lesson,emit,phase:'ride',elapsed:0,floor:1,fatigue:lesson?10:cfg.start[d],peak:lesson?10:cfg.start[d],age:0,seen:new Set(),practice:0,task:lesson?"look":null,initialPending:!lesson,fakeFloor:null,active:[],queue:[],errors:Array(7).fill(0),won:new Set,success:0,failed:0,cleared:0,rubbing:0,cool:0,escort:false,log:[],serial:0,paused:false,freeze:false,history:[],spent:0})
  }
  get duration(){return this.escort?cfg.escort:this.lesson?cfg.lesson:cfg.floor[this.d]}
  get misses(){return this.errors.reduce((a,b)=>a+b,0)}
@@ -72,7 +72,7 @@ class Ride{
  }
  teachFloor(){
  this.practice=0
- if(this.floor===5){this.task='rub';this.adjust(10);this.spawn('L04')}
+ if(this.floor===5){this.task='rub';this.spawn('L04')}
  if(this.floor===8)this.event(0)
  if(this.floor===10)this.event(4)
  if(this.floor===11)this.event(3)
@@ -99,10 +99,7 @@ class Ride{
  if(this.rubbing<1e-8){this.cool=cfg.cool;this.rubbing=0}
  }
  if(this.task==='look'){
-  const z=zone()
-  if(z!==this.looking){this.looking=z;this.dwell=0}
-  this.dwell+=dt
-  if(this.dwell+1e-8>=cfg.observe)this.seen.add(z)
+  this.seen.add(zone())
   if(this.seen.size===6)this.task=null
   return
  }

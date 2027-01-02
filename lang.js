@@ -1,7 +1,7 @@
 ﻿const mobile=matchMedia('(pointer:coarse)').matches,debugMode=new URLSearchParams(location.search).has('debug')
 function defaults(){return {mouse:50,touch:50,invert:false,cross:false,quality:mobile?0:2,bob:false,blur:false,volume:100,ambient:80,effect:80,voice:100,subs:true,language:/^zh|-(TW|HK|MO)$/i.test(navigator.language)?0:/^ja/.test(navigator.language)?2:/^ko/.test(navigator.language)?3:1}}
 const labels={
- start:'開始遊戲|Start ride|ゲーム開始|게임 시작',teach:'開始教學|Begin tutorial|チュートリアル|튜토리얼 시작',again:'重播教學|Repeat tutorial|再練習|다시 연습',library:'異常圖鑑|Field guide|異常図鑑|이상 도감',ends:'結局紀錄|Endings|エンディング|엔딩',awards:'成就紀錄|Achievements|実績|업적',stats:'搭乘紀錄|Ride history|乗車記録|탑승 기록',settings:'遊戲設定|Settings|設定|설정',help:'操作說明|How to play|遊び方|게임 방법',back:'返回|Back|戻る|뒤로',menu:'主選單|Main menu|タイトル|메인 메뉴',continue:'繼續搭乘|Resume|再開|계속',pause:'暫停|Paused|一時停止|일시 정지',skip:'跳過|Skip|スキップ|건너뛰기',retry:'再搭一次|Ride again|もう一度|다시 타기',choose:'選擇難度|Choose difficulty|難易度|난이도 선택',fatigue:'疲勞|Fatigue|疲労|피로',floor:'樓層|Floor|階|층',time:'時間|Time|時間|시간',close:'關門|Close|閉める|닫기',guard:'讓警衛進來|Let him in|同乗する|경비원과 동승',walk:'走出電梯|Step outside|降りる|내리기',door:'快速連按空白鍵關門|Tap Space repeatedly|スペース連打で閉める|스페이스 연타',tap:'快速點擊畫面關門|Tap rapidly to close|画面連打で閉める|화면 연타',
+ start:'開始遊戲|Start ride|ゲーム開始|게임 시작',teach:'開始教學|Begin tutorial|チュートリアル|튜토리얼 시작',again:'重播教學|Repeat tutorial|再練習|다시 연습',library:'異常圖鑑|Field guide|異常図鑑|이상 도감',ends:'結局紀錄|Endings|エンディング|엔딩',awards:'成就紀錄|Achievements|実績|업적',stats:'搭乘紀錄|Ride history|乗車記録|탑승 기록',settings:'遊戲設定|Settings|設定|설정',help:'操作說明|How to play|遊び方|게임 방법',back:'返回|Back|戻る|뒤로',menu:'主選單|Main menu|タイトル|메인 메뉴',continue:'繼續搭乘|Resume|再開|계속',pause:'暫停|Paused|一時停止|일시 정지',skip:'跳過|Skip|スキップ|건너뛰기',retry:'再搭一次|Ride again|もう一度|다시 타기',choose:'選擇難度|Choose difficulty|難易度|난이도 선택',fatigue:'疲勞|Fatigue|疲労|피로',floor:'樓層|Floor|階|층',time:'時間|Time|時間|시간',close:'關門|Close|閉める|닫기',guard:'讓警衛進來|Let him in|同乗する|경비원과 동승',walk:'回家|Go home|帰宅する|집에 가기',door:'快速連按空白鍵關門|Press Space rapidly|スペース連打で閉める|스페이스 연타',tap:'快速點擊畫面關門|Tap the screen rapidly|画面連打で閉める|화면 연타',
  mouse:'滑鼠靈敏度|Mouse sensitivity|マウス感度|마우스 감도',touch:'觸控靈敏度|Touch sensitivity|タッチ感度|터치 감도',invert:'反轉上下|Invert Y|上下反転|상하 반전',cross:'準心|Reticle|照準|조준점',quality:'畫質|Graphics|画質|화질',bob:'鏡頭晃動|Head bob|頭の揺れ|시점 흔들림',blur:'動態模糊|Motion blur|モーションブラー|모션 블러',volume:'總音量|Master|全体音量|전체 음량',ambient:'環境音|Ambience|環境音|환경음',effect:'操作及事件音效|Effects|効果音|효과음',voice:'中文語音|Chinese speech|中国語音声|중국어 음성',subs:'字幕|Subtitles|字幕|자막',language:'語言|Language|言語|언어',reset:'恢復預設設定|Reset settings|設定を戻す|설정 초기화',
  easy:'簡單|Easy|簡単|쉬움',normal:'普通|Normal|普通|보통',hard:'困難|Hard|難しい|어려움',found:'成功消除|Cleared|解消|제거',miss:'漏判|Missed|見逃し|놓침',success:'威脅成功|Escapes|回避|회피',fail:'威脅失敗|Failed threats|失敗|실패',new:'新增紀錄|New records|新規記録|신규 기록',confirm:'確認|Confirm|確認|확인',cancel:'取消|Cancel|取消|취소',
  goal:'從一樓回到十六樓。疲勞滿格便會失去意識。|Reach 16F before exhaustion takes over.|疲労が限界になる前に16階へ。|피로가 차기 전에 16층까지 가세요.',
@@ -11,7 +11,8 @@ const labels={
  rubTap:'輕點畫面揉眼。|Tap to rub your eyes.|タップで目をこする。|가볍게 눌러 눈 비비기.',
  learn:'記住電梯裡每一面的模樣。|Remember every surface.|周囲の様子を覚えて。|주변 모습을 기억하세요.',
  aim:'發現異常時，面向該處揉眼。|Face an anomaly and rub your eyes.|異常の方を向き目をこする。|이상을 보고 눈을 비비세요.',
- warn:'遇到威脅時，5 秒內按 11 次。|Threats require 11 taps in 5 seconds.|危険時は5秒で11回。|위협 시 5초 안에 11회.',
+ warn:'遇到威脅時，5 秒內連按 11 次空白鍵關門。|Press Space 11 times in 5 seconds to close.|5秒以内にスペースを11回押して閉める。|5초 안에 스페이스 11회로 닫기.',
+ warnTouch:'遇到威脅時，5 秒內快速點擊畫面 11 次關門。|Tap the screen 11 times in 5 seconds to close.|5秒以内に画面を11回タップして閉める。|5초 안에 화면을 11번 터치해 닫기.',
  watch:'注意疲勞條，漏判會使疲勞上升。|Watch fatigue. Misses raise it.|見逃すと疲労が増える。|놓치면 피로가 쌓여요.',
  quit:'放棄本輪？已解鎖紀錄會保留。|Leave this ride? Unlocks are kept.|乗車をやめますか？記録は残ります。|그만둘까요? 기록은 유지됩니다.'
 }
@@ -116,7 +117,7 @@ const anomalyName=a=>word(a.name+'|'+translated[catalog.findIndex(x=>a.id===x.id
 const outcomes=['全黑・成功關門|Darkness kept out|闇を遮断|어둠 차단','全黑・黑暗侵入|Darkness entered|闇が侵入|어둠 침입','小孩・成功關門|Child kept out|子供を阻止|아이 차단','小孩・詭異笑聲|Strange laughter|不気味な笑い|괴상한 웃음','鄰居・成功關門|Neighbor kept out|隣人を阻止|이웃 차단','鄰居・精神疲勞|Neighbor overwhelmed you|隣人に疲弊|이웃으로 지침','警衛・接受協助|Guard accepted|警備員と同行|경비원 동행','警衛・關門|Guard declined|警備員を断る|동행 거절','假十六樓・走出|Left on false 16F|偽の16階で降車|가짜 16층 하차','假十六樓・關門|Refused false 16F|偽の16階を回避|가짜 16층 회피']
 
 Object.assign(labels,{
- scan:'每個方向停留 0.5 秒|Look at each area for 0.5 s|各方向を0.5秒見る|각 방향을 0.5초씩 보세요',
+ scan:'環顧六個方向|Check all six directions|6方向を確認|여섯 방향을 둘러보세요',
  info2:'工作了一整天，過度疲勞可能會讓你看見一些不正常的事物。|After a long day at work, exhaustion can make you see things.|一日中働いて疲れすぎると、おかしなものが見えることがあります。|하루 종일 일해 지치면 이상한 것이 보일 수 있어요.',
  info3:'請留意畫面上的疲勞進度條，疲勞程度會影響你的視野。|Watch the fatigue bar. Fatigue narrows your vision.|疲労ゲージに注意。疲れると視界が狭まります。|피로도 막대를 확인하세요. 피곤할수록 시야가 좁아집니다.',
  info4:'漏掉異常會增加疲勞，消除異常則能降低疲勞。過度疲勞可能會讓你失去意識。|Missing anomalies raises fatigue. Clearing them lowers it. Too much and you may pass out.|異常を見逃すと疲労が増し、消すと減ります。疲れすぎると気を失います。|이상 현상을 놓치면 피로가 쌓이고 없애면 줄어듭니다. 너무 피곤하면 쓰러질 수 있어요.',
@@ -125,21 +126,22 @@ Object.assign(labels,{
  clue2:'試著觀察左側的廣告欄。|Check the ads on the left.|左の広告板を見てみよう。|왼쪽 광고판을 확인하세요.',
  clue3:'面向左側牆面，執行揉眼操作。|Face the left wall and rub your eyes.|左の壁を向いて目をこすろう。|왼쪽 벽을 향해 눈을 비비세요.',
  find:'找出異常，面向該區域並揉眼。|Face the anomaly and rub your eyes.|異常を見つけ、そちらを向いて目をこすろう。|이상 현상을 향해 눈을 비비세요.',
- prepare:'準備好了|Ready|準備完了|준비 완료',
- retryDoor:'門已關閉。準備好再試一次。|Doors closed. Try again when ready.|扉が閉まりました。もう一度挑戦しましょう。|문이 닫혔어요. 준비되면 다시 시도하세요.',
- rapid:'5 秒內至少 11 次，長按不算。|At least 11 times in 5 seconds. Do not hold.|5秒で11回以上。長押し不可。|5초 안에 11회 이상. 길게 누르지 마세요.',
  baseTime:'基本時間|Base time|基本時間|기본 시간',safeTime:'保障|Protected|保障|보장',refillTime:'補充|Refill|補充|보충',chance:'事件|Event|イベント|이벤트',fakeRate:'假16樓|False 16F|偽16階|가짜 16층',tiers:'低／中／高|Low / mid / high|低・中・高|하 / 중 / 상'
 })
 function lessonText(x){
  if(!x.lesson)return ''
+ if(x.phase==='event'&&x.e<3&&x.decision===null)return tr(mobile?'warnTouch':'warn')
  if(x.task==='look')return tr(mobile?'drag':'look')+' '+tr('scan')+'　'+x.seen.size+'/6\n'+areas.slice(0,6).map((a,i)=>(x.seen.has(i)?'✓':'○')+word(a)).join('  ')
  if(x.task==='rub')return tr('clue'+[15,30,60].filter(t=>x.practice+1e-7>=t).length)+'\n'+tr('find')+' '+tr(mobile?'rubTap':'rub')
- if(x.floor>=2&&x.floor<=4&&x.age<5)return tr('info'+x.floor)
- if(x.phase==='event'&&x.e===0)return (x.retryDoor&&x.preparing?tr('retryDoor')+'\n':'')+tr(mobile?'tap':'door')+' · '+tr('rapid')
+ if(x.floor===2&&x.age<5)return tr('info2')
+ if(x.fatigueLesson&&x.phase==='ride'){
+  if(x.floor===8&&x.age<5)return tr('info3')+'\n'+word('事件失敗會增加疲勞。|Failing an event raises fatigue.|イベントに失敗すると疲労が増します。|이벤트에 실패하면 피로가 쌓입니다.')
+  if(x.floor===9&&x.age<5)return tr('info4')
+ }
  return ''
 }
 function difficultyText(i){
  const secs=cfg.floor[i]*(cfg.last-1)
  return '<b>'+dif(i)+'</b>　'+tr('baseTime')+' '+Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0')+
- '<br><small>'+tr('fatigue')+' '+cfg.start[i]+' · '+cfg.floor[i]+'s × 15 · '+tr('safeTime')+' '+cfg.safe[i]+'s · '+tr('refillTime')+' '+cfg.delay[i].join('–')+'s<br>'+tr('chance')+' '+cfg.events[i]*100+'% · '+tr('fakeRate')+' '+cfg.fake[i]*100+'% · '+tr('tiers')+' '+cfg.weights[i].join('/')+'%</small>'
+ '<br><small>'+word(['今晚還有精神，慢慢看。|Take your time. You’re still alert.|まだ元気だ。ゆっくり見よう。|아직 여유가 있다. 천천히 살펴보자.','又加班了。保持清醒，平安回家。|Overtime again. Stay awake and get home safe.|今日も残業。眠らず無事に帰ろう。|또 야근이다. 정신 차리고 무사히 돌아가자.','連續加班，快撐不住了。|One late shift too many. You’re barely awake.|連日の残業で、もう限界だ。|계속된 야근에 이제 한계다.'][i])+'</small>'
 }

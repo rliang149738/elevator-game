@@ -1,4 +1,4 @@
-'use strict'
+﻿'use strict'
 let langIndex=0
 const word=s=>s.split('|')[langIndex]||s.split('|')[0]
 const headers=['雪蓮化粧品|Snow Lotus cosmetics|雪蓮化粧品|설련 화장품','老張牛肉麵|Zhang’s beef noodles|張さんの牛肉麺|장씨 우육면','里長候選人|District candidate|里長候補|이장 후보','夜班行政助理|Night assistant|夜勤事務員|야간 사무직','施工公告|Renovation|工事のお知らせ|공사 안내','植栽維護|Garden care|植栽の管理|조경 관리','垃圾分類|Sort waste|ごみ分別|쓰레기 분리','管理費欠繳|Overdue fees|管理費滞納|관리비 미납','禁止吸菸|No smoking|禁煙|금연','隨手關門|Close the door|扉を閉めて|문을 닫으세요','尋人啟事|Missing person|尋ね人|실종자','個人履歷|My résumé|私の履歴書|내 이력서']
@@ -12,8 +12,8 @@ for(let z of [1,3]){
  let p=box(board,(k%n-(n-1)/2)*(w-.04)/n,.29+(.5-Math.floor(k/n))*.55,-1.086,(w-.04)/n-.024,.527,.005,black)
  p.rotation.z=(k%3-1)*.017;p.userData.base=p.position.clone();return p})
 }
-for(let x of [.57,.707]){
- let e=box(papers[3][0],x-.5,.5-.188,.7,.03,.034,.08,0x251811,orb);eyes.push(e)
+for(let x of [.648,.739]){
+ let e=box(papers[3][0],x-.5,.5-.19,.7,.021,.022,.08,0x251811,orb);eyes.push(e)
 }
 function sheet(z,a,v){
  const ad=z===3,p=boards[z],stack=papers[z],length=stack.length
@@ -34,7 +34,8 @@ function sheet(z,a,v){
  if(k===3&&a===10)msg=notes[11]
  if(a===11){if(v%3===2){idx=4;title=headers[8]}else if(k===4)msg=notes[9+v%2]}
  }
- replace(o,paint(512,512,(c,w,h)=>{
+ replace(o,paint(640,640,(c,w,h)=>{
+ c.scale(1.25,1.25);w=h=512
  tile(c,src,idx,0,0,w,h)
  if(!disabledIds.size&&!ad&&k===1&&idx===1)tile(c,'extra',a===9?8:7,369,273,126,126)
  if(a===2){rect(c,'#c4b491',0,0,w,h);for(let i=0;i<10;i++)label(c,'▒仝乂▨亍¶〆仝▒',256,32+49*i,43,i?'#333':'#831714',480);return}
@@ -67,11 +68,12 @@ const ribs=group()
 for(let i=0;i<4;i++){let p=group(ribs);p.rotation.y=i*pi/2;for(let x of [-1,1])box(p,x,0,-1.038,.09,2.33,.08,0x4b2714)}
 let cacheKeys=[]
 function sync(r,force=false){
+ const returned=backInLobby(r)
  for(let z=0;z<7;z++){
- let obj=r.at(z),a=obj?.n||0,v=obj?.v||0,fake=r.e===4&&r.phase==='event'
- let key=[a,v,langIndex,z===0?r.floor:0,z===0&&fake].join('/')
+ let obj=returned?null:r.at(z),a=obj?.n||0,v=obj?.v||0,fake=r.e===4&&r.phase==='event'
+ let key=[a,v,langIndex,z===0?r.floor:0,z===0&&fake,returned].join('/')
  if(!force&&cacheKeys[z]===key)continue
- if(z===0){digits(fake?16:r.floor,fake?0:a===1&&v%2?5:a);buttons(a===3?[3,5,7][v%3]:a===4?[4,6][v%2]:0)}
+ if(z===0){digits(returned?1:fake?16:r.floor,fake?0:a===1&&v%2?5:a,returned);buttons(a===3?[3,5,7][v%3]:a===4?[4,6][v%2]:0,!returned&&r.floor!==cfg.last)}
  if(z===1||z===3)sheet(z,a,v)
  if(z===2){mirror.visible=a!==7;for(let [n,o] of decals)o.visible=a===n;lastMirror=-10}
  if(z===4)ceiling(a===9?7:a===7?0:a)
@@ -83,13 +85,23 @@ function sync(r,force=false){
  cacheKeys[z]=key
  }
 }
+// Separate fixture variation from anomaly generation.
+const tube={next:4,start:-5,depth:.07,last:0}
+function fluorescent(t){
+ if(t<tube.last){tube.next=t+4;tube.start=t-5}
+ tube.last=t
+ if(t>=tube.next){tube.start=t;tube.next=t+6+Math.random()*11;tube.depth=.055+Math.random()*.04}
+ return 1-tube.depth*Math.sin(pi*clamp((t-tube.start)/1.25,0,1))**2
+}
 function animateRoom(r,t){
- let u=r.at(4),a=u?.n,b=r.at(3),flick=t%(a===10?.48:2.76)<(a===10?.2:.07)?.58:1
+ if(backInLobby(r)){light.intensity=2.1;fill.intensity=.79;light.color.set(0xd4f3ec);lamp.material.color.setScalar(1);drip.visible=false;return}
+ rollDirection(t,r.phase==='ride'&&r.floor<16&&typeof state!=='undefined'&&state==='play')
+ let u=r.at(4),a=u?.n,b=r.at(3),flick=a===10?(t%.48<.2?.58:1):a?1:fluorescent(t)
  light.intensity=(a===7?6:a===8?.008:2.1)*flick;fill.intensity=(a===8?.018:a===7?1.7:.79)*flick
  light.color.set(a===9?0xff9933:0xd4f3ec);lamp.material.color.setScalar(flick)
  drip.visible=a===5;drip.position.y=1.05-2.2*(t%1)**2
  cameras.forEach(p=>{p.children[1].visible=a!==4||u.v%3===2||u.v%3===1&&t%.5>.24})
- eyes.forEach((e,i)=>{e.position.x=(i?.207:.07)+Math.sin(yaw+.5)*.017;e.position.y=.312+pitch*.011})
+ eyes.forEach((e,i)=>{e.position.x=(i?.239:.148)+Math.sin(yaw+.5)*.008;e.position.y=.31+pitch*.005})
  if(!b)return
  let set=papers[3]
  if(b.n===12){if(zone()!==3)b.swapped=true;if(b.swapped){set[0].position.copy(set[3].userData.base);set[3].position.copy(set[0].userData.base)}}
